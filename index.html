@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>JSM Attachments Hub</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 1em; }
+    h3 { color: #0052cc; }
+  </style>
+</head>
+<body>
+  <h3>Work Item Attachments</h3>
+  <p>This panel is served from GitHub Pages.</p>
+  <div id="attachments">Loading attachments…</div>
+
+  <script>
+    fetch("/rest/api/3/issue/{{issue.key}}/attachments", {
+      headers: { "Accept": "application/json" },
+      credentials: "include"
+    })
+    .then(r => r.json())
+    .then(data => {
+      const html = data.map(f => 
+        `<p><a href="${f.content}" target="_blank">${f.filename}</a></p>`
+      ).join("");
+      document.getElementById("attachments").innerHTML = html || "No attachments found.";
+    })
+    .catch(() => document.getElementById("attachments").innerText = "Could not load attachments.");
+  </script>
+</body>
+</html>
